@@ -16,8 +16,8 @@
       --gold: #a9832d;
       --border: #d5dfdc;
       --code-bg: #eef3f1;
+      --callout-bg: #f2f7f5;
     }
-
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #081a15;
@@ -29,17 +29,15 @@
         --gold: #e0bd6b;
         --border: #204037;
         --code-bg: #0b1f1a;
+        --callout-bg: #122e26;
       }
     }
-
     * {
       box-sizing: border-box;
     }
-
     html {
       scroll-behavior: smooth;
     }
-
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Bengali", Arial, sans-serif;
@@ -48,13 +46,11 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-
     .container {
       max-width: 820px;
       margin: 0 auto;
       padding: 20px 16px 48px;
     }
-
     header.hero {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -63,7 +59,6 @@
       padding: 28px 24px;
       margin-bottom: 20px;
     }
-
     .eyebrow {
       display: inline-block;
       font-size: 0.78rem;
@@ -76,14 +71,12 @@
       border-radius: 999px;
       margin-bottom: 12px;
     }
-
     h1 {
       margin: 0 0 12px;
       font-size: clamp(1.55rem, 4vw, 2.1rem);
       line-height: 1.25;
       color: var(--emerald);
     }
-
     .meta-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -93,7 +86,6 @@
       border-top: 1px solid var(--border);
       font-size: 0.92rem;
     }
-
     .meta-item strong {
       display: block;
       font-size: 0.78rem;
@@ -101,14 +93,12 @@
       letter-spacing: 0.04em;
       color: var(--muted);
     }
-
     nav.quick-nav {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 20px;
     }
-
     nav.quick-nav a {
       text-decoration: none;
       font-size: 0.85rem;
@@ -119,13 +109,11 @@
       border-radius: 999px;
       padding: 6px 12px;
     }
-
     nav.quick-nav a:hover,
     nav.quick-nav a:focus-visible {
       border-color: var(--gold);
       outline: none;
     }
-
     section.card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -133,7 +121,6 @@
       padding: 22px 24px;
       margin-bottom: 16px;
     }
-
     h2 {
       margin: 0 0 12px;
       font-size: 1.25rem;
@@ -142,43 +129,34 @@
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
-
     h3 {
       margin: 20px 0 8px;
       font-size: 1.03rem;
       color: var(--text);
     }
-
     h3:first-of-type {
       margin-top: 8px;
     }
-
     p {
       margin: 0 0 12px;
       color: var(--text);
     }
-
     p:last-child {
       margin-bottom: 0;
     }
-
     ul {
       margin: 0 0 12px;
       padding-left: 20px;
     }
-
     ul:last-child {
       margin-bottom: 0;
     }
-
     li {
       margin-bottom: 8px;
     }
-
     li:last-child {
       margin-bottom: 0;
     }
-
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.86em;
@@ -187,21 +165,25 @@
       border-radius: 5px;
       word-break: break-word;
     }
-
     a {
       color: var(--emerald);
       word-break: break-word;
     }
-
     a:hover,
     a:focus-visible {
       color: var(--gold);
     }
-
+    .note {
+      background: var(--callout-bg);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.94rem;
+    }
     .bn-card {
       border-left: 4px solid var(--gold);
     }
-
     footer {
       text-align: center;
       font-size: 0.86rem;
@@ -210,18 +192,15 @@
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
-
     @media (max-width: 600px) {
       .container {
         padding: 14px 12px 36px;
       }
-
       header.hero,
       section.card {
         padding: 18px 16px;
         border-radius: 14px;
       }
-
       h2 {
         font-size: 1.15rem;
       }
@@ -252,10 +231,11 @@
     <nav class="quick-nav" aria-label="Policy sections">
       <a href="#overview">1. Overview</a>
       <a href="#information">2. Information &amp; Use</a>
-      <a href="#third-party">3. Third-Party Services</a>
-      <a href="#retention">4. Retention &amp; Deletion</a>
-      <a href="#children">5. Children's Privacy</a>
-      <a href="#contact">6. Changes &amp; Contact</a>
+      <a href="#permissions">3. Permissions</a>
+      <a href="#third-party">4. Third-Party Services</a>
+      <a href="#retention">5. Retention &amp; Deletion</a>
+      <a href="#children">6. Children's Privacy</a>
+      <a href="#contact">7. Changes &amp; Contact</a>
       <a href="#bangla">বাংলা সংক্ষেপ</a>
     </nav>
 
@@ -272,28 +252,34 @@
       <h3>a) Location Information (Optional, Foreground Only)</h3>
       <ul>
         <li><strong>Permissions:</strong> <code>ACCESS_COARSE_LOCATION</code>, <code>ACCESS_FINE_LOCATION</code> (background location is never requested).</li>
-        <li><strong>Purpose:</strong> Calculating local prayer times, Sehri/Iftar schedules, Qibla compass bearing, reverse-geocoding your city/area label, and discovering nearby mosques.</li>
-        <li><strong>Control:</strong> You can deny location permission at any time and choose a region or city manually. Coordinates are sent over HTTPS to OpenStreetMap Overpass / Nominatim APIs only when you actively search or refresh nearby mosques or city labels online.</li>
+        <li><strong>Purpose:</strong> Calculating local prayer times, Sehri/Iftar schedules, Qibla compass bearing, reverse-geocoding your city/area label, and discovering nearby mosques using Play Services Fused Location (<code>play-services-location 21.3.0</code>).</li>
+        <li><strong>Online Lookup &amp; Fallback:</strong> You can deny location permission at any time and choose a region or city manually. Coordinates are sent over HTTPS to OpenStreetMap Overpass / Nominatim APIs when you search or refresh nearby mosques or search cities online, and also automatically as a reverse-geocoding fallback to Nominatim when the device's built-in Android <code>Geocoder</code> cannot provide sufficient local-area detail (such as administrative sub-locality levels in Bangladesh).</li>
+        <li><strong>HTTP User-Agent Header Note:</strong> In the current app build, outbound HTTPS requests to OpenStreetMap Overpass and Nominatim include a generic app <code>User-Agent</code> header referencing a placeholder domain/contact string (<code>alorpoth.app</code> / <code>contact@alorpoth.app</code>) rather than <code>mdmuradhossain00m@gmail.com</code>. No personal user identifiers are placed in that header.</li>
       </ul>
 
       <h3>b) Account &amp; Cloud Sync Data (Optional)</h3>
       <ul>
-        <li><strong>Services:</strong> Google Sign-In (Jetpack Credential Manager), Firebase Authentication, and Cloud Firestore.</li>
-        <li><strong>Data:</strong> If you choose to sign in, your account identifier (UID), email address, display name, photo URL (if provided), and synced preferences, bookmarks, reading progress, Ramadan logs, Daily Amal items, Tasbih history, and download metadata are stored in your private Firestore document space protected by owner-only security rules.</li>
-        <li><strong>Control:</strong> Signing in is completely optional. You can sign out or permanently delete your account and cloud data from the Profile screen or by emailing <a href="mailto:mdmuradhossain00m@gmail.com">mdmuradhossain00m@gmail.com</a>.</li>
+        <li><strong>Services:</strong> Google Sign-In via Jetpack Credential Manager (<code>1.5.0</code>), Firebase Authentication, and Cloud Firestore (Firebase BoM <code>35.1.0</code>). Anonymous authentication is not used.</li>
+        <li><strong>Account Profile Data:</strong> If you choose to sign in, your Firebase account identifier (UID), email address, display name, photo URL (if provided), and preferred language are stored in your owner-only Firestore profile document (<code>users/{uid}</code>), protected by owner-only security rules.</li>
+        <li><strong>Bidirectionally Synced Data:</strong> General preferences, prayer preferences, notification preferences, Daily Amal goals, bookmarks, Tasbih history, and core Ramadan log fields (fasting status, Tarawih, and Quran pages read) are merged bidirectionally with Cloud Firestore when online and signed in. Other local Ramadan fields (such as Qiyam, charity, Dhikr checkboxes, and notes) remain on-device only.</li>
+        <li><strong>Write-Only Best-Effort Uploads:</strong> When signed in, your last Quran reading position (<code>reading_progress</code>) and downloaded Surah audio metadata (<code>downloaded_content</code>) are uploaded best-effort to Firestore, but are not currently pulled back during sync. Deleting a local Surah audio file does <strong>not</strong> automatically remove its <code>downloaded_content</code> metadata entry from Firestore.</li>
+        <li><strong>Not Currently Synced:</strong> Dua favorites and notes remain on-device only and are not currently synced to Firestore (although a <code>dua_records</code> rule exists in the database schema, no app code reads or writes it).</li>
+        <li><strong>Diagnostic Error Logs:</strong> When a Firestore error occurs, the app writes a local Android diagnostic log (<code>Log.e</code>) that may include your Firebase UID, sign-in provider ID, <code>tenantId</code>, <code>emailVerified</code> flag, and a boolean <code>hasEmail</code> flag. Raw email addresses, passwords, and authentication tokens are not logged.</li>
+        <li><strong>Control:</strong> Signing in is completely optional. You can sign out at any time or use the Account Deletion flow in Profile (see <a href="#retention">Section 5</a>).</li>
       </ul>
 
       <h3>c) On-Device Data &amp; Quran Audio Downloads</h3>
       <ul>
-        <li>Room database (<code>alor_poth.db</code>), DataStore preferences, and app-private file storage (<code>filesDir/quran_audio/</code>) store your bookmarks, reading progress, Tasbih count, saved Duas/Hadith, Ramadan logs, Daily Amal goals, saved mosques, prayer preferences, manual prayer time overrides, and downloaded Surah audio files locally on your device.</li>
+        <li>Room database (<code>alor_poth.db</code>), DataStore preferences (<code>datastore/</code>), and app-private file storage (<code>filesDir/quran_audio/</code>) store your bookmarks, reading progress, Tasbih sessions, saved Duas/Hadith, Ramadan logs, Daily Amal goals, saved mosques, prayer preferences, manual prayer time overrides, notification history, and downloaded Surah audio files locally on your device. Map tiles are cached under <code>cacheDir/osmdroid/tiles/</code>.</li>
         <li>No broad storage permissions (<code>READ_EXTERNAL_STORAGE</code>, <code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>) are requested.</li>
-        <li>Completed audio downloads are verified for non-zero size and server <code>Content-Length</code> match before being marked complete.</li>
+        <li><strong>Download Integrity Verification:</strong> Audio downloads are always verified to exist with a non-zero file size before being marked complete. Exact byte-length matching against the server's <code>Content-Length</code> header is enforced whenever the server supplies a positive <code>Content-Length</code> value; if the server omits <code>Content-Length</code>, completion is checked by non-zero file size only. Incomplete streams are kept as <code>.part</code> files for resumption or deleted on size mismatch.</li>
       </ul>
 
       <h3>d) Notifications &amp; Scheduling</h3>
       <ul>
-        <li><strong>Permissions:</strong> <code>POST_NOTIFICATIONS</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>VIBRATE</code>, <code>SCHEDULE_EXACT_ALARM</code> (used only when permitted by the OS/user, with graceful fallback to inexact alarms).</li>
-        <li><strong>Purpose:</strong> Delivering local reminders for prayers, Dhikr, Quran, Hadith, Dua, Daily Amal, and Ramadan. Reminders are rescheduled on device reboot or timezone changes.</li>
+        <li><strong>Permissions:</strong> <code>POST_NOTIFICATIONS</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>VIBRATE</code>, and <code>SCHEDULE_EXACT_ALARM</code>.</li>
+        <li><strong>Exact Alarm Policy:</strong> Exact alarms (<code>setExactAndAllowWhileIdle</code>) are used only for time-sensitive Prayer and Ramadan reminders when permitted by Android's <code>canScheduleExactAlarms()</code> check; otherwise the app falls back automatically to inexact alarms (<code>setAndAllowWhileIdle</code>).</li>
+        <li><strong>Purpose &amp; Rescheduling:</strong> Delivering local reminders for prayers, Dhikr, Quran, Hadith, Dua, Daily Amal, and Ramadan. Reminders are rescheduled on device reboot (<code>BOOT_COMPLETED</code>), app updates (<code>MY_PACKAGE_REPLACED</code>), timezone changes (<code>TIMEZONE_CHANGED</code>), and manual clock changes (<code>TIME_SET</code>).</li>
       </ul>
 
       <h3>e) Audio Playback</h3>
@@ -304,44 +290,68 @@
 
       <h3>f) Advertising, Identifiers &amp; Consent (Google AdMob &amp; UMP)</h3>
       <ul>
-        <li><strong>SDKs Bundled:</strong> Google Mobile Ads Next-Gen SDK (<code>1.7.0</code>), User Messaging Platform (<code>UMP 4.0.0</code>), and Firebase Remote Config.</li>
-        <li><strong>Ad Formats Integrated:</strong> Adaptive Banner, Interstitial, Native, App Open, and optional Rewarded Ads.</li>
-        <li><strong>Fail-Safe Default:</strong> All Remote Config advertising flags default to <code>false</code> (disabled) until explicitly enabled by the developer. Debug builds use only Google's official test ad IDs.</li>
-        <li><strong>Worship Screen Protection:</strong> Hardcoded app-side rules permanently keep sacred and religious-learning screens ad-free regardless of Remote Config settings, including Quran reading and audio playback, Prayer Times, Qibla Compass, Ramadan Center, Salah &amp; Wudu Learning, Digital Tasbih, Dua &amp; Dhikr, Hadith Library, Asma ul Husna, Prophet Stories, Knowledge Hub, Quiz, Mosque Finder, Daily Amal Tracker, Downloads, Notifications, Profile, and Settings.</li>
-        <li><strong>Optional Rewarded Ads:</strong> Watching a rewarded ad is always voluntary and never gates any Islamic content or worship feature. When enabled, completing an optional ad pauses non-essential ads on Home, More, and Calendar for 30 minutes.</li>
+        <li><strong>SDKs Bundled:</strong> Google Mobile Ads Next-Gen SDK (<code>1.7.0</code>), User Messaging Platform (<code>UMP 4.0.0</code>), and Firebase Remote Config (Firebase BoM <code>35.1.0</code>).</li>
+        <li><strong>Code-Integrated vs. Release-Active Ad Formats:</strong> Five formats are integrated in source code: Adaptive Banner (anchored adaptive), Interstitial, Native, App Open, and optional Rewarded Ads. However, in the current release build, production IDs are configured <strong>only</strong> for the AdMob <strong>App ID</strong>, <strong>Banner</strong>, and <strong>Interstitial</strong>. Production unit IDs for <strong>Native</strong>, <strong>App Open</strong>, and <strong>Rewarded</strong> Ads are currently blank and therefore <strong>inactive in release builds</strong> until supplied by the developer. Debug builds use Google's official test IDs exclusively.</li>
+        <li><strong>Fail-Safe Remote Config Default:</strong> All Remote Config advertising flags (including master, banner, interstitial, native, app open, and rewarded flags) default to <code>false</code> (disabled) until explicitly enabled by the developer.</li>
+        <li><strong>Worship Screen Protection &amp; Rewarded Ads Distinction:</strong> Hardcoded app-side rules permanently keep sacred and religious-learning screens free of <strong>Banner, Native, Interstitial, and App Open</strong> ads regardless of Remote Config settings—including Quran reading and audio playback, Prayer Times, Qibla Compass, Ramadan Center, Salah &amp; Wudu Learning, Digital Tasbih, Dua &amp; Dhikr, Hadith Library, Asma ul Husna, Prophet Stories, Knowledge Hub, Quiz, Mosque Finder, Daily Amal Tracker, Downloads, Notifications, Profile, and Settings. <strong>Voluntary Rewarded Ads</strong> are separate: when enabled by Remote Config and configured with a production Ad Unit ID, a strictly user-initiated optional Rewarded Ad card may appear <strong>inside Settings</strong> to unlock a 30-minute quiet mode that pauses non-essential ads on Home, More, and Calendar. Watching a rewarded ad never loads or plays automatically without explicit user confirmation, and never gates any Islamic content or worship feature.</li>
         <li><strong>Data Processed When Ads Are Enabled:</strong> Google Mobile Ads may process device identifiers (including Advertising ID via <code>com.google.android.gms.permission.AD_ID</code>), IP address, app interactions, and diagnostics to deliver, cap frequency, and measure ads according to your UMP consent choices and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
         <li><strong>Privacy Choices:</strong> Where regionally required, a "Privacy Options" entry point appears in Settings so you can review or update your consent preferences at any time.</li>
       </ul>
     </section>
 
+    <section id="permissions" class="card">
+      <h2>3. App &amp; Transitive SDK Permissions</h2>
+      <p>The app directly declares only the permissions needed for its user-facing features:</p>
+      <ul>
+        <li><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> (online lookups, sync, audio streaming/downloads, and media controls)</li>
+        <li><code>ACCESS_COARSE_LOCATION</code>, <code>ACCESS_FINE_LOCATION</code> (optional foreground-only location for prayer times, Qibla, and nearby mosques)</li>
+        <li><code>POST_NOTIFICATIONS</code>, <code>RECEIVE_BOOT_COMPLETED</code>, <code>VIBRATE</code>, <code>SCHEDULE_EXACT_ALARM</code> (local reminders and alarms)</li>
+      </ul>
+      <div class="note">
+        <strong>Transitive Library-Merged Permissions:</strong> Bundled Google Play Services, Jetpack Credential Manager, and Google Mobile Ads SDKs merge additional standard permissions into the compiled release manifest: <code>com.google.android.gms.permission.AD_ID</code>, <code>android.permission.READ_BASIC_PHONE_STATE</code>, <code>android.permission.USE_BIOMETRIC</code>, <code>android.permission.USE_FINGERPRINT</code>, and <code>com.google.android.providers.gsf.permission.READ_GSERVICES</code>. Alor Poth app source code does <strong>not</strong> directly read phone state or collect/store biometric data.
+      </div>
+    </section>
+
     <section id="third-party" class="card">
-      <h2>3. Third-Party Services</h2>
+      <h2>4. Third-Party Services</h2>
       <p>We do not sell your personal information. Features you choose to use communicate over HTTPS with:</p>
       <ul>
-        <li><strong>Firebase (Google LLC):</strong> Authentication, Cloud Firestore (optional sync), and Remote Config.</li>
-        <li><strong>Google Play Services, AdMob &amp; UMP:</strong> Fused Location, Google Sign-In, regional consent management, and advertising (when enabled).</li>
-        <li><strong>OpenStreetMap (Overpass API, Nominatim, map tiles via osmdroid):</strong> Nearby mosque discovery, city search, and map display (ODbL-licensed public data).</li>
-        <li><strong>Quran Audio CDN Sources:</strong> Streaming and downloading user-selected Surah recitations.</li>
+        <li><strong>Firebase (Google LLC — BoM <code>35.1.0</code>):</strong> Authentication, Cloud Firestore (optional sync), and Remote Config.</li>
+        <li><strong>Google Play Services, AdMob (<code>1.7.0</code>) &amp; UMP (<code>4.0.0</code>):</strong> Fused Location (<code>21.3.0</code>), Google Sign-In via Credential Manager (<code>1.5.0</code>), regional consent management, and advertising (when enabled and configured).</li>
+        <li><strong>Al-Quran Cloud API (<code>api.alquran.cloud</code>):</strong> Fetching Quran Arabic text, Bengali/English translations, and Latin transliteration over HTTPS when not cached locally.</li>
+        <li><strong>Islamic Network Audio CDN (<code>cdn.islamic.network</code>):</strong> Streaming and downloading user-selected Quran recitations.</li>
+        <li><strong>OpenStreetMap (<code>overpass-api.de</code>, <code>overpass.kumi.systems</code>, <code>nominatim.openstreetmap.org</code>, and Mapnik tiles via <code>osmdroid 6.1.20</code>):</strong> Nearby mosque discovery, city search, reverse-geocoding fallback, and map display (ODbL-licensed public data).</li>
       </ul>
     </section>
 
     <section id="retention" class="card">
-      <h2>4. Data Retention &amp; Account Deletion</h2>
+      <h2>5. Data Retention, Backups &amp; Account Deletion</h2>
+
+      <h3>On-Device Storage &amp; Android Backups</h3>
       <ul>
-        <li>On-device data remains locally until you clear app storage or uninstall Alor Poth.</li>
-        <li>Cloud-synced data is retained only while your account exists and can be deleted immediately via the in-app Delete Account flow in Profile or by emailing <a href="mailto:mdmuradhossain00m@gmail.com">mdmuradhossain00m@gmail.com</a>.</li>
+        <li>On-device data remains stored locally until you clear app storage or uninstall Alor Poth.</li>
+        <li><strong>Android Auto Backup &amp; Device Transfer:</strong> Because Android backup is enabled with an explicit allowlist, <code>database/alor_poth.db</code> and <code>file/datastore/</code> preferences may be backed up to Google Drive or transferred during device-to-device setup according to your Android and device backup settings. Re-downloadable Quran audio files (<code>filesDir/quran_audio/</code>) and cached map tiles (<code>cacheDir/osmdroid/tiles/</code>) are excluded from backups and transfers.</li>
+      </ul>
+
+      <h3>Cloud Data Retention &amp; In-App Account Deletion</h3>
+      <ul>
+        <li>Cloud-synced data is retained in your owner-only Firestore space while your account exists. You can request deletion via the in-app <strong>Delete Account</strong> flow in Profile or by emailing <a href="mailto:mdmuradhossain00m@gmail.com">mdmuradhossain00m@gmail.com</a>.</li>
+        <li><strong>Google Re-Authentication Requirement:</strong> To permanently delete your Firebase Authentication account, Google re-authentication may be required before deletion completes (or if Firebase reports that a recent login is required).</li>
+        <li><strong>Partial Cloud Deletion Disclosure:</strong> In the current implementation, cloud records across <code>users/{uid}</code> and its personal subcollections are deleted <em>before</em> deleting the Firebase Authentication account. If Firebase Authentication deletion subsequently fails or re-authentication is cancelled/required, your Firestore cloud records may already be removed while your Firebase Authentication account remains active until you re-authenticate and retry deletion.</li>
+        <li><strong>Optional &amp; Incomplete Local Data Clearing:</strong> During account deletion, the option to clear local device data is <strong>optional and unchecked by default</strong>. Even if checked, the current flow removes only Daily Amal goals, bookmarks, Tasbih sessions, and DataStore preferences—it does <strong>not</strong> remove Ramadan logs, reading history, custom Dhikr, saved mosques, daily Amal logs, notification history, Quran cache/progress tables, downloaded Quran audio files, or cached OpenStreetMap tiles.</li>
+        <li><strong>Removing All Remaining Local Data:</strong> To erase all remaining local data from your device, open Android <strong>Settings → Apps → Alor Poth → Storage → Clear Storage</strong> (Clear Data), or uninstall the app.</li>
       </ul>
     </section>
 
     <section id="children" class="card">
-      <h2>5. Children's Privacy</h2>
+      <h2>6. Children's Privacy</h2>
       <p>
         Alor Poth is intended for a general audience (13+) and does not knowingly collect personal information from children under 13 without parental consent.
       </p>
     </section>
 
     <section id="contact" class="card">
-      <h2>6. Changes &amp; Contact</h2>
+      <h2>7. Changes &amp; Contact</h2>
       <p>Updates to this Privacy Policy will be published with a revised effective date.</p>
       <p><strong>Support &amp; Privacy Contact:</strong> <a href="mailto:mdmuradhossain00m@gmail.com">mdmuradhossain00m@gmail.com</a></p>
     </section>
@@ -349,7 +359,13 @@
     <section id="bangla" class="card bn-card" lang="bn">
       <h2>গোপনীয়তা নীতি (বাংলা সংক্ষেপ)</h2>
       <p>
-        আলোর পথ অ্যাপটি মূলত অফলাইন-ফার্স্ট হিসেবে কাজ করে। ফোরগ্রাউন্ড লোকেশন কেবল আপনার অনুমতিতে নামাজের সময়, কিবলা ও কাছাকাছি মসজিদ খুঁজতে ব্যবহৃত হয়। Google Sign-In ও Firebase Firestore সিঙ্ক সম্পূর্ণ ঐচ্ছিক এবং প্রোফাইল থেকে যেকোনো সময় অ্যাকাউন্ট মুছে ফেলা যায়। কুরআন অডিও ফাইল অ্যাপ-প্রাইভেট স্টোরেজে সংরক্ষিত হয় এবং সাইজ যাচাই করেই সম্পন্ন হিসেবে ধরা হয়। Google Mobile Ads ও UMP সম্মতি Remote Config-এ ডিফল্টভাবে বন্ধ থাকে এবং কুরআন, নামাজ, কিবলা, রমজান, সালাত, ওযু, তাসবিহ, দোয়া ও হাদিস পর্দাগুলো স্থায়ীভাবে বিজ্ঞাপনমুক্ত। ঐচ্ছিক রিওয়ার্ডেড বিজ্ঞাপন কখনোই কোনো ইসলামিক ফিচার আটকে রাখে না। যোগাযোগ: <a href="mailto:mdmuradhossain00m@gmail.com">mdmuradhossain00m@gmail.com</a>।
+        আলোর পথ (Alor Poth) একটি অফলাইন-ফার্স্ট ইসলামিক অ্যাপ। ফোরগ্রাউন্ড লোকেশন কেবল আপনার অনুমতিতে নামাজের সময়, কিবলা ও কাছাকাছি মসজিদ খুঁজতে ব্যবহৃত হয়; Android Geocoder পর্যাপ্ত এলাকার তথ্য দিতে না পারলে স্বয়ংক্রিয়ভাবে OpenStreetMap Nominatim ফলব্যাক ব্যবহার করা হয়। কুরআন পাঠ ও অনুবাদের জন্য <code>api.alquran.cloud</code> এবং তিলাওয়াত অডিওর জন্য <code>cdn.islamic.network</code> ব্যবহৃত হয়। ডাউনলোড করা অডিও ফাইলে সর্বদা নন-জিরো সাইজ যাচাই করা হয় এবং সার্ভার <code>Content-Length</code> প্রদান করলে হুবহু বাইট-দৈর্ঘ্যও মেলানো হয়।
+      </p>
+      <p>
+        Google Sign-In ও Firebase Firestore সিঙ্ক সম্পূর্ণ ঐচ্ছিক (প্রোফাইল, সেটিংস, বুকমার্ক, দৈনিক আমল, তাসবিহ ও রমজানের মূল তথ্য উভয় দিকে সিঙ্ক হয়; শেষ কুরআন পড়ার অবস্থান ও অডিও ডাউনলোড মেটাডেটা কেবল ক্লাউডে পাঠানো হয়; দোয়ার ফেভারিট/নোট বর্তমানে সিঙ্ক হয় না)। প্রোফাইল থেকে অ্যাকাউন্ট মুছতে Google পুনরায় যাচাই (re-authentication) লাগতে পারে; Firestore তথ্য Firebase Auth অ্যাকাউন্টের আগে মোছা হওয়ায় Auth মোছা ব্যর্থ হলে আংশিক মোছার সম্ভাবনা থাকে। লোকাল ডেটা মোছার অপশনটি ঐচ্ছিক ও ডিফল্টভাবে আনচেকড এবং সব লোকাল ডেটা/অডিও/ম্যাপ ক্যাশ সরাতে Android-এর <strong>Clear Storage</strong> বা আনইনস্টল ব্যবহার করতে হয়।
+      </p>
+      <p>
+        Android Auto Backup সক্রিয় থাকলে <code>alor_poth.db</code> ও <code>datastore/</code> ব্যাকআপ/ট্রান্সফার হতে পারে (কুরআন অডিও ও ম্যাপ ক্যাশ বাদে)। Google Mobile Ads-এর সব Remote Config ফ্ল্যাগ ডিফল্টভাবে বন্ধ (<code>false</code>); বর্তমান রিলিজ বিল্ডে কেবল Banner ও Interstitial প্রোডাকশন আইডি সেট করা আছে (Native, App Open ও Rewarded ফাঁকা ও নিষ্ক্রিয়)। কুরআন, নামাজ, কিবলা, রমজান, সালাত, ওযু, তাসবিহ, দোয়া ও হাদিসসহ ধর্মীয় পর্দাগুলো Banner, Native, Interstitial ও App Open বিজ্ঞাপন থেকে স্থায়ীভাবে মুক্ত; তবে সক্রিয় ও কনফিগার করা থাকলে Settings-এ কেবল ঐচ্ছিক Rewarded বিজ্ঞাপনের কার্ড দেখা যেতে পারে, যা কোনো ইসলামিক ফিচার আটকে রাখে না। যোগাযোগ: <a href="mailto:mdmuradhossain00m@gmail.com">mdmuradhossain00m@gmail.com</a>।
       </p>
     </section>
 
